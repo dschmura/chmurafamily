@@ -40,7 +40,7 @@ gem "pagy"
 gem "markdowndocs", "~> 0.12"
 
 # User-facing notifications (in-app, email, digest) — see `app/notifiers/`.
-gem "noticed", "~> 3.2"
+gem "noticed", "~> 3.3"
 
 # IDN punycode conversion for email domain canonicalization (EmailNormalizer).
 # Already pulled in transitively by capybara/webmock in test, but those are
@@ -65,14 +65,14 @@ gem "kamal", require: false
 gem "thruster", require: false
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
-gem "image_processing", "~> 2.2"
+gem "image_processing", "~> 2.3"
 # Variants run in this process while the Hot Cell is off (config/initializers/hotcell.rb), so ruby-vips
 # and the libvips system library stay. Active Storage's engine loads it at boot, whatever require says.
 gem "ruby-vips", require: false
 gem "active_storage_validations"
 gem "activestorage-hotcell-client"
 # The object_storage service in config/storage.yml; without it production can't upload its database backups.
-gem "aws-sdk-s3", "~> 1.245", require: false
+gem "aws-sdk-s3", "~> 1.250", require: false
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
@@ -90,7 +90,7 @@ group :development, :test do
   # Detects missing and unused locale keys. Driven from spec/i18n_spec.rb so it
   # runs in the normal suite rather than as a separate CI step that Lefthook
   # would have to mirror.
-  gem "i18n-tasks", "~> 1.0", require: false
+  gem "i18n-tasks", "~> 1.3", require: false
 
   # bin/release: the next → release/<name> → main flow [https://github.com/dschmura/release_flow]
   gem "release_flow", "~> 0.3.0", require: false
@@ -137,7 +137,7 @@ end
 gem "axe-core-rspec", "~> 4.14", group: :test
 gem "axe-core-api", "~> 4.11", group: :test
 
-gem "lefthook", "~> 2.2", groups: [ :development, :test ], require: false
+gem "lefthook", "~> 2.3", groups: [ :development, :test ], require: false
 
 gem "biscuit-rails", "~> 0.3.0"
 
